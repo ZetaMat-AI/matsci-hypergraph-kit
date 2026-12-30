@@ -1,36 +1,36 @@
+<img src="https://raw.githubusercontent.com/ZetaMat-AI/matsci-hypergraph-kit/main/docs/assets/logo.svg" width="52" height="52" align="left" alt="@zetamat-ai/matsci-hypergraph-kit logo" />
+
 # @zetamat-ai/matsci-hypergraph-kit
 
-[简体中文](./README.zh-CN.md) | [English](./README.md)
+[简体中文](./README.zh-CN.md) · [English](./README.md)
 
-面向材料科学知识图谱、文献挖掘与器件多元关联的高性能 React 超图可视化组件库。在同一套二分超图数据契约与工作台交互外壳下，提供**双向依赖隔离的两套渲染引擎**：
+[![npm](https://img.shields.io/npm/v/%40zetamat-ai%2Fmatsci-hypergraph-kit?style=flat-square)](https://www.npmjs.com/package/@zetamat-ai/matsci-hypergraph-kit)
+[![Storybook](https://img.shields.io/badge/Storybook-Live%20Demo-ff4785?style=flat-square)](https://zetamat-ai.github.io/matsci-hypergraph-kit/)
+[![CI](https://img.shields.io/github/actions/workflow/status/ZetaMat-AI/matsci-hypergraph-kit/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/ZetaMat-AI/matsci-hypergraph-kit/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/License-MITNC--1.0-dc2626?style=flat-square)](./LICENSE)
 
-- **Sigma.js v4 WebGL2 引擎（根入口 `/` 默认导出及 `/sigma` — 官方推荐）**：单 Shader Program 合批 7 种精确 2D SDF 节点几何（圆、方、圆角矩形、菱形、三角、六边形、五角星）、屏幕像素级抗锯齿内外环边框、复刻 `vis-network` 45° 导角连续曲线的 `pathVisContinuous` GLSL 着色器，以及基于扁平 CSR `Int32Array` 邻接表与池化 Barnes-Hut 四叉树的 `forceAtlas2Based` Web Worker 物理引擎（含 **3 跳拓扑 + 300px 空间局部弹性拖拽包络**），在 **5,000+ 节点 / 12,000+ 边** 规模下保持 **60–120 FPS**。
-- **vis-network Canvas 2D 引擎（`/vis` — 并存兼容方案）**：基于 `vis-network` + `vis-data` 的 Canvas 2D 渲染与可选 Worker 力导向布局，保留对 `box` 框内多行自适应文字包裹与 `borderDashes` 虚线边框的支持。
-- **零渲染依赖核心层（`/core`）**：不依赖 React 或任何渲染引擎的数据清洗、局部 BFS 窗口构图、FNV-1a 确定性坐标播种、WCAG 2.1 对比度计算与码点安全文本截断工具。
+面向材料科学知识图谱与多元关系探索的高性能 **React** 超图组件库，默认采用 **Sigma.js v4 WebGL2** SDF 着色器与 Barnes-Hut Web Worker 物理引擎，并提供 **vis-network** 兼容子路径。
 
-## 按需安装（用什么组件，只装什么依赖）
+- **在线演示与同屏压测**：https://zetamat-ai.github.io/matsci-hypergraph-kit/ · **AI 索引**：[llms.txt](https://zetamat-ai.github.io/matsci-hypergraph-kit/llms.txt)
 
-所有渲染引擎（`sigma`、`graphology`、`vis-network`、`vis-data`）均配置为**可选 `peerDependencies`**，且 `.js` 产物与 `.d.ts` 类型声明均通过跨引擎零泄漏门禁校验：
+## 核心特性
 
-| 导入子路径                                                  | 只需安装的依赖                               | 完全不需要安装                  |
-| ----------------------------------------------------------- | -------------------------------------------- | ------------------------------- |
-| `@zetamat-ai/matsci-hypergraph-kit` 或 `/sigma`（**推荐**） | `react` `react-dom` `sigma` `graphology`     | `vis-network`、`vis-data`       |
-| `@zetamat-ai/matsci-hypergraph-kit/vis`                     | `react` `react-dom` `vis-network` `vis-data` | `sigma`、`graphology`           |
-| `@zetamat-ai/matsci-hypergraph-kit/core`                    | _(无)_                                       | `react`、`sigma`、`vis-network` |
+- **WebGL2 7 形状 SDF 渲染（默认推荐）**：单 Shader Program 合批 7 种几何、像素级内外环与 45° 导角连续曲线，在 **5,000–10,000+ 节点**下保持 **60–120 FPS**。
+- **3 跳局部弹性拖拽物理**：扁平 CSR Barnes-Hut `forceAtlas2Based` Worker 搭配 3 跳 + 300px 局部拖拽包络，拉拽单点时相连超边自然跟随、远端簇锚定不乱。
+- **按需安装零冗余依赖**：各子路径 `.js` 与 `.d.ts` 严格隔离，用哪套组件只装哪套依赖。
+- **开箱即用图谱工作台**：内置根实体局部 BFS 窗口、当前窗口搜索、1 跳邻域锁定高亮、亮/暗主题、PNG 导出与右键业务菜单。
+
+## 安装
 
 ```bash
-# 推荐：仅安装 Sigma.js v4 WebGL2 方案依赖
-pnpm add @zetamat-ai/matsci-hypergraph-kit react react-dom sigma graphology
+# 推荐：安装默认 Sigma.js v4 WebGL2 方案依赖
+pnpm add @zetamat-ai/matsci-hypergraph-kit sigma graphology
 
-# 内部 @gnosys 镜像源使用方：
-# pnpm add @gnosys/matsci-hypergraph-kit react react-dom sigma graphology
+# 若使用 vis-network 兼容子路径 (/vis)：
+# pnpm add @zetamat-ai/matsci-hypergraph-kit vis-network vis-data
 ```
 
-在宿主应用入口引入一次作用域样式表：
-
-```ts
-import '@zetamat-ai/matsci-hypergraph-kit/style.css';
-```
+Peer 依赖：`react >=18 <20`、`react-dom >=18 <20`，以及对应子路径的渲染引擎。
 
 ## 快速上手
 
@@ -41,47 +41,43 @@ import {
 } from '@zetamat-ai/matsci-hypergraph-kit';
 import '@zetamat-ai/matsci-hypergraph-kit/style.css';
 
-export function KnowledgeGraphWorkbench({ data }: { data: MaterialsHypergraphData }) {
-  return (
-    <MaterialsHypergraphSigmaViewer
-      data={data}
-      theme="light"
-      defaultDepth={3}
-      defaultLimit={600}
-      showEdgeArrows
-    />
-  );
+const data: MaterialsHypergraphData = {
+  entities: [
+    { id: 'fapbi3', label: 'FAPbI3', kind: 'material', weight: 18 },
+    { id: 'sno2', label: 'SnO2 传输层', kind: 'material', weight: 12 },
+    { id: 'spin', label: '两步旋涂', kind: 'method', weight: 10 },
+  ],
+  relations: [
+    {
+      id: 'stack-1',
+      label: 'n-i-p 器件堆栈',
+      kind: 'stack',
+      entityIds: ['fapbi3', 'sno2', 'spin'],
+    },
+  ],
+};
+
+export function KnowledgeGraphView() {
+  return <MaterialsHypergraphSigmaViewer data={data} defaultDepth={3} defaultLimit={600} />;
 }
 ```
 
-## 双方案优缺点与性能内存对比
+## 子路径与方案对比
 
-| 对比维度             | `/sigma`（默认推荐）                                                                                                 | `/vis`（兼容保留）                                                            |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| **渲染架构**         | WebGL2 GPU 实例化 7 形状 SDF + `pathVisContinuous` 连续导角曲线着色器                                                | Canvas 2D 主线程逐元素即时重绘                                                |
-| **推荐规模与帧率**   | **300 – 10,000+ 节点**；5,000 节点 + 12,000 边实测 **60–120 FPS**（平移缩放 `O(0)` JS，悬停 `O(1)`）                 | **≤ 300–500 节点** 流畅；超过 1,000 节点 / 2,500 边后重绘帧率明显下降         |
-| **内存占用与 GC**    | 扁平 `Int32Array` CSR 邻接表 + 池化四叉树 + `Float32Array` 帧传输（JS 堆约为 vis 的 **1/3 ~ 1/2.2**，拖拽近似零 GC） | `vis-data` `DataSet` 与内部对象树驻留较高                                     |
-| **物理手感与抗坍缩** | 复刻 `forceAtlas2Based` Worker + **3 跳局部弹性拖拽包络**（拉拽单点时相连超边自然跟随，远端社区锚定不乱）            | 原生主线程全局物理（或 `layoutEngine="worker"`）                              |
-| **样式边界**         | 标签位于节点正下方并自动按视口网格抽稀防重叠；不支持框内自适应多行包裹与虚线边框                                     | 支持 `box` 框内文字自适应撑开与 `borderDashes` 虚线边框，不占用 WebGL2 上下文 |
+| 子路径                                             | 引擎与适用场景                                                                                     | 所需 Peer                 |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------- |
+| `@zetamat-ai/matsci-hypergraph-kit`（或 `/sigma`） | **官方推荐**：`MaterialsHypergraphSigmaViewer` / `Canvas`（300–10,000+ 节点，WebGL2 高帧率低内存） | `sigma`, `graphology`     |
+| `@zetamat-ai/matsci-hypergraph-kit/vis`            | 兼容方案：`MaterialsHypergraphVisViewer` / `Canvas`（≤ 500 节点，支持 `box` 框内换行与虚线边框）   | `vis-network`, `vis-data` |
+| `@zetamat-ai/matsci-hypergraph-kit/core`           | 零 React 数据清洗、局部 BFS 构图、确定性播种、WCAG 对比度与文本截断                                | 无                        |
+| `@zetamat-ai/matsci-hypergraph-kit/style.css`      | `.mhk-*` 作用域样式表（支持 `light` / `dark`）                                                     | 无                        |
 
-## 双域发布（开源 `@zetamat-ai` + 内部 `@gnosys`）
+两套方案共享完全一致的 Props 与命令式 `ref` Handle，替换导入路径即可一行切换。
 
-- 发布至开源 npm（`@zetamat-ai/matsci-hypergraph-kit`）：`pnpm release:publish:npm`
-- 发布至内部镜像源（`@gnosys/matsci-hypergraph-kit`）：复制 `.env.publish.example` 为 `.env.publish.local`（默认 `MIRROR_SCOPE=@gnosys`），运行 `pnpm release:publish:mirror`。
+## ZetaMat-AI MatSci 开源矩阵与协议
 
-## 开发与校验（Vite+ `vp` & Storybook 11）
+- [`@zetamat-ai/matsci-crystal-viewer-kit`](https://github.com/ZetaMat-AI/matsci-crystal-viewer-kit) — 3D 晶体结构与声子动画查看器
+- [`@zetamat-ai/matsci-plot-kit`](https://github.com/ZetaMat-AI/matsci-plot-kit) — 能带/态密度、声子谱、力学极坐标、光学谱与多元相图
+- [`@zetamat-ai/matsci-device-viewer-kit`](https://github.com/ZetaMat-AI/matsci-device-viewer-kit) — 3D 多层薄膜与光电器件叠层结构查看器
+- [`@zetamat-ai/matsci-search-periodic-kit`](https://github.com/ZetaMat-AI/matsci-search-periodic-kit) — 交互式元素周期表与材料搜索栏
 
-```bash
-pnpm install
-pnpm storybook        # 启动 Storybook 11 演示与双引擎同屏 FPS 压测台（端口 6009）
-pnpm exec vp check    # Oxfmt + Oxlint 检查
-pnpm typecheck        # TypeScript 类型检查
-pnpm build            # vp pack 构建 ESM、.d.ts、Worker 与 dist/style.css
-pnpm check:isolation  # 传递式 ESM 与 .d.ts 跨引擎隔离校验
-pnpm publint          # 发包导出契约检查
-pnpm check            # 一键全链路门禁校验
-```
-
-## 开源协议
-
-[MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)
+详见 [贡献指南](./CONTRIBUTING.zh-CN.md) 与 [CHANGELOG.md](./CHANGELOG.md)。基于 [MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE) 开源。
