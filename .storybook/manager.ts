@@ -5,7 +5,6 @@ addons.setConfig({
   theme: create({
     base: 'light',
     brandTitle: 'MatSci Hypergraph Kit',
-    brandImage: './brand.svg',
     brandUrl: 'https://github.com/ZetaMat-AI/matsci-hypergraph-kit',
     brandTarget: '_blank',
   }),
