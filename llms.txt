@@ -1,0 +1,36 @@
+# @zetamat-ai/matsci-hypergraph-kit
+
+> High-performance React materials science knowledge hypergraph visualization library with Sigma.js v4 WebGL2 SDF shaders (recommended default) and optional vis-network Canvas 2D compatibility.
+
+## Entrypoints & Optional Peer Dependencies
+
+- `@zetamat-ai/matsci-hypergraph-kit` (or `/sigma`): Recommended WebGL2 engine (`MaterialsHypergraphSigmaViewer`, `MaterialsHypergraphSigmaCanvas`, `MaterialsHypergraphViewer`, `MaterialsHypergraphCanvas`, `buildMaterialsHypergraphSigmaGraph`). Install peers: `react`, `react-dom`, `sigma`, `graphology`.
+- `@zetamat-ai/matsci-hypergraph-kit/vis`: Coexisting Canvas 2D engine (`MaterialsHypergraphVisViewer`, `MaterialsHypergraphVisCanvas`, `buildMaterialsHypergraphVisGraph`). Install peers: `react`, `react-dom`, `vis-network`, `vis-data`.
+- `@zetamat-ai/matsci-hypergraph-kit/core`: Zero-React, zero-renderer data sanitization (`sanitizeMaterialsHypergraphData`), BFS window builder (`buildMaterialsHypergraphGraph`), FNV-1a deterministic seeding, WCAG 2.1 contrast helpers, and codepoint-safe label truncation.
+- `@zetamat-ai/matsci-hypergraph-kit/style.css`: Scoped `.mhk-*` workbench stylesheet (`light` and `dark` themes).
+
+## Canonical Data Model
+
+```ts
+type MaterialsHypergraphData = {
+  entities: readonly {
+    id: string;
+    label: string;
+    kind: 'material' | 'architecture' | 'method' | 'solvent' | 'antisolvent' | 'additive' | 'annealing' | 'other' | (string & {});
+    size?: number;
+    weight?: number;
+    color?: string | object;
+    shape?: 'dot' | 'circle' | 'square' | 'box' | 'diamond' | 'triangle' | 'hexagon' | 'star' | string;
+    metadata?: Record<string, unknown>;
+  }[];
+  relations: readonly {
+    id: string;
+    label: string;
+    kind?: 'stack' | 'layer' | 'cooccurrence' | 'other' | (string & {});
+    entityIds: readonly string[];
+    weight?: number;
+    color?: string;
+    metadata?: Record<string, unknown>;
+  }[];
+};
+```

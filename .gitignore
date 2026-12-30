@@ -1,0 +1,15 @@
+.storybook-static-*
+.storybook-static-test
+storybook-static
+coverage
+playwright-report
+test-results
+debug-storybook.log
+node_modules
+dist
+.npm-cache
+.npmrc
+.npmrc.mirror
+.npmrc.npm
+.env.local
+.env.publish.local
