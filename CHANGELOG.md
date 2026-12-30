@@ -2,6 +2,12 @@
 
 All notable changes to `@zetamat-ai/matsci-hypergraph-kit` are documented in this file.
 
+## 0.1.1 - 2026-12-30
+
+Package: `@zetamat-ai/matsci-hypergraph-kit`
+
+- Verify GitHub Actions OIDC Trusted Publishing and enable automated GitHub Pages Storybook 11 deployment.
+
 ## 0.1.0 - 2026-12-30
 
 Package: `@zetamat-ai/matsci-hypergraph-kit`

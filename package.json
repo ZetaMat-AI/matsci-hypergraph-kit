@@ -1,6 +1,6 @@
 {
   "name": "@zetamat-ai/matsci-hypergraph-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "High-performance React materials knowledge hypergraph visualization toolkit powered by Sigma.js v4 WebGL2 SDF shaders, Barnes-Hut ForceAtlas2 Web Worker physics, and optional vis-network compatibility.",
   "keywords": [
     "force-directed-graph",
